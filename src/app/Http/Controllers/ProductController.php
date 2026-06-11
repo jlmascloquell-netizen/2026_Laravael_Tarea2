@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Product;
-use Illuminate\Http\Request;
+use App\Http\Requests\StoreProductRequest;
 
 class ProductController extends Controller
 {
@@ -28,16 +28,9 @@ class ProductController extends Controller
     /**
      * Guarda un nuevo producto en la base de datos.
      */
-    public function store(Request $request)
+    public function store(StoreProductRequest $request)
     {
-        $request->validate([
-            'name' => 'required|max:255',
-            'description' => 'nullable',
-            'price' => 'required|numeric|min:0',
-            'stock' => 'required|integer|min:0',
-        ]);
-
-        Product::create($request->all());
+        Product::create($request->validated());
 
         return redirect()->route('product.index')
             ->with('success', 'Producto creado correctamente.');
@@ -62,16 +55,9 @@ class ProductController extends Controller
     /**
      * Actualiza un producto existente en la base de datos.
      */
-    public function update(Request $request, Product $product)
+    public function update(StoreProductRequest $request, Product $product)
     {
-        $request->validate([
-            'name' => 'required|max:255',
-            'description' => 'nullable',
-            'price' => 'required|numeric|min:0',
-            'stock' => 'required|integer|min:0',
-        ]);
-
-        $product->update($request->all());
+        $product->update($request->validated());
 
         return redirect()->route('product.index')
             ->with('success', 'Producto actualizado correctamente.');

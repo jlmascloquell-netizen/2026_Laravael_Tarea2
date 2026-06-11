@@ -5,7 +5,7 @@
     <title>Listado de productos</title>
 </head>
 <body>
-
+    @include('_partials.messages')
     <h1>Listado de productos</h1>
 
     @if(session('success'))
