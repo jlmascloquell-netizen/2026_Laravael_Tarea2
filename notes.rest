@@ -1,0 +1,52 @@
+### Listar productos
+GET http://localhost:8080/api/products
+Accept: application/json
+
+
+### Crear producto
+POST http://localhost:8080/api/products
+Accept: application/json
+Content-Type: application/json
+
+{
+    "name": "Ratón inalámbrico",
+    "description": "Ratón inalámbrico ergonómico con conexión USB.",
+    "price": 24,
+    "stock": 30
+}
+
+
+### Mostrar producto concreto
+GET http://localhost:8080/api/products/8
+Accept: application/json
+
+
+### Actualizar producto
+PUT http://localhost:8080/api/products/8
+Accept: application/json
+Content-Type: application/json
+
+{
+    "name": "Ratón inalámbrico Pro",
+    "description": "Ratón inalámbrico ergonómico con conexión USB y batería recargable.",
+    "price": 34.99,
+    "stock": 25
+}
+
+
+### Eliminar producto
+DELETE http://localhost:8080/api/products/10
+Accept: application/json
+
+
+### Validación fallida
+POST http://localhost:8080/api/products
+Accept: application/json
+Content-Type: application/json
+
+{
+    "name": "PC",
+    "description": "Corto",
+    "price": -5,
+    "stock": -2
+}
